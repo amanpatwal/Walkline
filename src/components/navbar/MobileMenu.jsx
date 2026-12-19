@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, ChevronDown, User, Search, MapPin, Phone } from "lucide-react";
+import { X, User, Search, MapPin, Phone } from "lucide-react";
 import { PRIMARY_NAV } from "@/data/navigation";
 import { COMPANY_INFO } from "@/data/company";
 import { assets } from "@/data/assets";
@@ -19,7 +19,6 @@ const CATEGORY_LINKS = [
 ];
 
 export default function MobileMenu({ isOpen, onClose, onOpenSearch }) {
-  const [openSection, setOpenSection] = useState(null);
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
 
@@ -59,10 +58,6 @@ export default function MobileMenu({ isOpen, onClose, onOpenSearch }) {
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
-
-  const toggleSection = (id) => {
-    setOpenSection((prev) => (prev === id ? null : id));
-  };
 
   const handleLinkClick = () => {
     onClose();
@@ -121,79 +116,16 @@ export default function MobileMenu({ isOpen, onClose, onOpenSearch }) {
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
-          {/* Accordion nav sections */}
+          {/* Primary navigation links (direct links, no dropdowns) */}
           {PRIMARY_NAV.map((item) => (
             <div key={item.id} className="border-b border-neutral-100">
-              {/* Section heading */}
-              <div className="flex items-center justify-between">
-                <Link
-                  href={item.href}
-                  onClick={handleLinkClick}
-                  className="flex-1 py-3.5 text-[16px] font-bold uppercase tracking-tight text-[#000000] hover:text-[#27409A] transition-colors"
-                >
-                  {item.label}
-                </Link>
-                {(item.categories || item.items) && (
-                  <button
-                    onClick={() => toggleSection(item.id)}
-                    className="flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 cursor-pointer text-neutral-500"
-                    aria-label={`Expand ${item.label} menu`}
-                  >
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        openSection === item.id ? "rotate-180 text-[#27409A]" : ""
-                      }`}
-                    />
-                  </button>
-                )}
-              </div>
-
-              {/* Accordion content */}
-              {openSection === item.id && (
-                <div className="pb-3 pl-1 space-y-1">
-                  {item.type === "mega-menu" ? (
-                    <>
-                      {item.featuredSeries?.map((series, sIdx) => (
-                        <Link
-                          key={sIdx}
-                          href={series.href}
-                          onClick={handleLinkClick}
-                          className="flex items-center justify-between py-1.5 text-sm font-bold uppercase tracking-wide text-[#000000] hover:text-[#27409A] transition-colors"
-                        >
-                          <span>{series.name}</span>
-                          <span className="text-[9px] font-bold text-white bg-[#27409A] px-2 py-0.5 rounded-full">
-                            {series.tag}
-                          </span>
-                        </Link>
-                      ))}
-                      <div className="pt-1 border-t border-neutral-100">
-                        {item.categories?.map((cat, cIdx) => (
-                          <Link
-                            key={cIdx}
-                            href={cat.href}
-                            onClick={handleLinkClick}
-                            className="block py-1.5 text-sm text-neutral-700 hover:text-[#27409A] transition-colors"
-                          >
-                            {cat.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </>
-                  ) : (
-                    item.items?.map((sub, subIdx) => (
-                      <Link
-                        key={subIdx}
-                        href={sub.href}
-                        onClick={handleLinkClick}
-                        className="block py-2 text-sm text-[#000000] hover:text-[#27409A] transition-colors"
-                      >
-                        <div className="font-bold uppercase text-xs tracking-wide">{sub.name}</div>
-                        {sub.desc && <div className="text-[11px] text-neutral-500 mt-0.5">{sub.desc}</div>}
-                      </Link>
-                    ))
-                  )}
-                </div>
-              )}
+              <Link
+                href={item.href}
+                onClick={handleLinkClick}
+                className="block py-3.5 text-[16px] font-bold uppercase tracking-tight text-[#000000] hover:text-[#27409A] transition-colors"
+              >
+                {item.label}
+              </Link>
             </div>
           ))}
 

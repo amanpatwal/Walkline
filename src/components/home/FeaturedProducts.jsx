@@ -59,11 +59,10 @@ export default function FeaturedProducts() {
   const transitionLockRef = useRef(false);
   const autoplayTimerRef = useRef(null);
 
-  // Responsive cards per view: 4 on desktop, 2 on tablet, 1 on mobile
+  // Responsive cards per view: 4 on desktop, 2 on tablet & mobile
   const getCardsPerView = useCallback((width) => {
     if (width >= 1024) return 4;
-    if (width >= 640) return 2;
-    return 1;
+    return 2;
   }, []);
 
   const cardsPerView = getCardsPerView(containerWidth);
@@ -282,14 +281,14 @@ export default function FeaturedProducts() {
         type="button"
         onClick={handleNext}
         aria-label="View next products"
-        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20
-                   w-11 h-11 rounded-full
+        className="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-20
+                   w-9 h-9 sm:w-11 sm:h-11 rounded-full
                    bg-white/95 backdrop-blur-sm shadow-lg border border-neutral-200
                    flex items-center justify-center
                    text-[#000000] hover:bg-[#27409A] hover:text-white hover:border-[#27409A]
                    transition-all duration-200 cursor-pointer group active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#27409A]"
       >
-        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
       </button>
 
       {/* ─── Prev button (Left) ─────── */}
@@ -297,14 +296,14 @@ export default function FeaturedProducts() {
         type="button"
         onClick={handlePrev}
         aria-label="View previous products"
-        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20
-                   w-11 h-11 rounded-full
+        className="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-20
+                   w-9 h-9 sm:w-11 sm:h-11 rounded-full
                    bg-white/95 backdrop-blur-sm shadow-lg border border-neutral-200
                    flex items-center justify-center
                    text-[#000000] hover:bg-[#27409A] hover:text-white hover:border-[#27409A]
                    transition-all duration-200 cursor-pointer group active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#27409A] rotate-180"
       >
-        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
       </button>
 
     </section>
@@ -330,7 +329,7 @@ function ProductCell({ item, cardWidth }) {
           src={item.image}
           alt={item.alt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 1024px) 50vw, 25vw"
           loading="lazy"
           className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
                      group-hover:scale-[1.04]"

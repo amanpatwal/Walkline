@@ -244,7 +244,7 @@ export default function HeroCarousel() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#000000] pb-14 sm:pb-0"
+      className="relative w-full overflow-hidden bg-[#000000]"
       aria-label="Walkline Footwear — Hero Banner Carousel"
       aria-roledescription="carousel"
       style={{ marginTop: "72px" }}
@@ -367,7 +367,7 @@ export default function HeroCarousel() {
       <button
         onClick={handlePrev}
         aria-label="Previous slide"
-        className="group absolute bottom-1 left-3 top-auto translate-y-0 sm:bottom-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white hover:bg-black/65 hover:border-white/50 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+        className="group absolute left-2.5 top-1/2 -translate-y-1/2 sm:left-6 z-20 flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white hover:bg-black/65 hover:border-white/50 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
       >
         <svg
           width="16"
@@ -375,7 +375,7 @@ export default function HeroCarousel() {
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="transition-transform duration-200 group-hover:-translate-x-0.5"
+          className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:-translate-x-0.5"
         >
           <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
@@ -385,7 +385,7 @@ export default function HeroCarousel() {
       <button
         onClick={handleNext}
         aria-label="Next slide"
-        className="group absolute bottom-1 right-3 top-auto translate-y-0 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white hover:bg-black/65 hover:border-white/50 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+        className="group absolute right-2.5 top-1/2 -translate-y-1/2 sm:right-6 z-20 flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white hover:bg-black/65 hover:border-white/50 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white transition-all duration-200 shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
       >
         <svg
           width="16"
@@ -393,7 +393,7 @@ export default function HeroCarousel() {
           viewBox="0 0 16 16"
           fill="none"
           aria-hidden="true"
-          className="transition-transform duration-200 group-hover:translate-x-0.5"
+          className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-0.5"
         >
           <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
@@ -401,7 +401,7 @@ export default function HeroCarousel() {
 
       {/* ─── Dot indicators with active progress bar ─────────────────────── */}
       <div
-        className="absolute bottom-1 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+        className="absolute bottom-2 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2"
         role="tablist"
         aria-label="Slide indicators"
       >
@@ -414,16 +414,15 @@ export default function HeroCarousel() {
               aria-selected={isActive}
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => handleJumpTo(i)}
-              className="group relative flex h-11 w-11 items-center justify-center focus:outline-none focus:ring-2 focus:ring-white rounded-full p-1"
+              className="group relative flex h-6 w-auto px-1 sm:h-11 sm:w-11 sm:p-1 items-center justify-center focus:outline-none focus:ring-2 focus:ring-white rounded-full"
             >
               <span
-                className="block rounded-full overflow-hidden relative transition-all duration-300 ease-out"
+                className="block rounded-full overflow-hidden relative transition-all duration-300 ease-out h-[5px] sm:h-[7px]"
                 style={{
                   backgroundColor: isActive
                     ? "rgba(255, 255, 255, 0.3)"
                     : "rgba(255, 255, 255, 0.45)",
-                  width: isActive ? "28px" : "8px",
-                  height: "7px",
+                  width: isActive ? "24px" : "6px",
                 }}
               >
                 {isActive && (
