@@ -11,8 +11,8 @@ export const metadata = {
     "Explore Walkline women's footwear — Noir-05 chunky sneakers with coral cushion sole, Barbie-04 earthy line and more. Sizes UK 4–8.",
 };
 
-const womensProducts = FEATURED_PRODUCTS.filter(
-  (p) => p.categoryKey === "womens-sneakers"
+const womensProducts = FEATURED_PRODUCTS.filter((p) =>
+  ["womens-sneakers", "womens-slipon", "womens-sandals"].includes(p.categoryKey)
 );
 
 export default function WomenPage() {
@@ -26,7 +26,7 @@ export default function WomenPage() {
       <CategoryHeader
         eyebrow="WOMEN'S COLLECTION"
         title="WOMEN'S FOOTWEAR"
-        description="Designed for bold style and everyday comfort. Chunky fashion sneakers with signature coral cushion soles and earthy colorways."
+        description="Designed for bold style and everyday comfort. Discover chunky fashion sneakers, featherlight knit slip-ons, and contoured Comfy series sandals in sizes UK 4–8."
         count={womensProducts.length}
       />
 

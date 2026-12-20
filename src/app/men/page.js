@@ -12,7 +12,9 @@ export const metadata = {
 };
 
 const allMensProducts = FEATURED_PRODUCTS.filter((p) =>
-  ["mens-sandals", "fashion-sandals"].includes(p.categoryKey)
+  ["mens-sandals", "fashion-sandals", "mens-casual", "mens-sneakers"].includes(
+    p.categoryKey
+  )
 );
 
 export default function MenPage() {
@@ -26,7 +28,7 @@ export default function MenPage() {
       <CategoryHeader
         eyebrow="MEN'S COLLECTION"
         title="MEN'S FOOTWEAR"
-        description="Crafted for the man who moves. Premium sandals, chappals, and footwear engineered for all-day comfort and durability since 2010."
+        description="Crafted for the man who moves. Explore contoured sandals, dual-buckle slides, breathable knit slip-ons, and classic court sneakers engineered for all-day comfort since 2010."
         count={allMensProducts.length}
       />
 

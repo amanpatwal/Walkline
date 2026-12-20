@@ -21,14 +21,14 @@ export function ProductCard({ product }) {
     >
       {/* Product Image Stage */}
       <div
-        className="relative w-full bg-[#F5F6F8] overflow-hidden"
+        className="relative w-full bg-[#FAFAFA] overflow-hidden border-b border-neutral-100"
         style={{ aspectRatio: "4/3" }}
       >
         <Image
           src={product.image}
           alt={`${product.series} — ${product.category} — Walkline Footwear`}
           fill
-          className="object-contain p-5 sm:p-7 select-none"
+          className="object-contain p-4 sm:p-5 select-none"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           draggable={false}
         />
