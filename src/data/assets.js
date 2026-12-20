@@ -36,11 +36,11 @@ export const assets = {
     soldOut: "/assets/hero/sold-out-banner.jpg",
     midnight: "/assets/hero/midnight.jpg",
     // Hero carousel — four new lifestyle banner slides
-    xLowsWings: "/assets/lifestyle/1 (1) (1).jpg",
+    xLowsWings: "/assets/lifestyle/1 (2).jpg",
     moveDifferent: "/assets/lifestyle/2 (3).jpg",
-    winterDays: "/assets/lifestyle/1 (3).jpg",
+    winterDays: "/assets/lifestyle/1 (1) (1).jpg",
     bounceSole: "/assets/lifestyle/2 (4).jpg",
-    primary: "/assets/lifestyle/1 (1) (1).jpg",
+    primary: "/assets/lifestyle/1 (2).jpg",
     background: "/assets/hero/hero-bg.svg",
   },
 
