@@ -91,11 +91,6 @@ export default function Footer() {
                   Women
                 </Link>
               </li>
-              <li>
-                <Link href="/kids" className="inline-flex min-h-11 items-center hover:text-[#27409A] transition-colors sm:min-h-0">
-                  Kids
-                </Link>
-              </li>
             </ul>
           </div>
 

@@ -11,10 +11,7 @@ import { assets } from "@/data/assets";
 const CATEGORY_LINKS = [
   { label: "Men's Footwear", href: "/men" },
   { label: "Women's Footwear", href: "/women" },
-  { label: "Kids Collection", href: "/kids" },
   { label: "All Collections", href: "/collections" },
-  { label: "Sustainability", href: "/sustainability" },
-  { label: "Manufacturing", href: "/manufacturing" },
   { label: "About Walkline", href: "/about" },
 ];
 

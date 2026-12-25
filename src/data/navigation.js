@@ -76,33 +76,6 @@ export const PRIMARY_NAV = [
     },
   },
   {
-    id: "kids",
-    label: "Kids",
-    href: "/kids",
-    type: "dropdown",
-    items: [
-      {
-        name: "Kids' Footwear",
-        desc: "Engineered for active young feet with breathable materials",
-        href: "/kids",
-        badge: "COLLECTION",
-      },
-      {
-        name: "Frooti Series",
-        desc: "Memory foam insole & easy slip-on wear (no laces)",
-        href: "/kids",
-        badge: "MEMORY FOAM",
-      },
-    ],
-    featuredCard: {
-      title: "FROOTI SERIES",
-      subtitle: "Extra Memory Foam Cushioning",
-      image: assets.products.frooti,
-      badge: "KIDS",
-      href: "/kids",
-    },
-  },
-  {
     id: "about-us",
     label: "About Us",
     href: "/about",
@@ -136,7 +109,6 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Men", href: "/men" },
   { label: "Women", href: "/women" },
-  { label: "Kids", href: "/kids" },
   { label: "About Us", href: "/about" },
 ];
 
@@ -154,13 +126,6 @@ export const CATEGORY_LINKS = [
     category: "womens-sneakers",
     description: "Noir-05 with coral cushion sole & Barbie-04",
     sizes: "UK 4×7 – 5×8",
-  },
-  {
-    label: "Kids' Footwear",
-    href: "/kids",
-    category: "kids-footwear",
-    description: "Frooti series with memory foam insole & slip-on design",
-    sizes: "8×10 / 11×1 / 2×5",
   },
   {
     label: "Fashion Sandals",

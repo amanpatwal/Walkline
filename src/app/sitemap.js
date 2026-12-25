@@ -7,7 +7,6 @@ export default function sitemap() {
     "",
     "/men",
     "/women",
-    "/kids",
     "/collections",
     "/about",
     "/contact",
