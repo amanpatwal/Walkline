@@ -1,91 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { Check } from "lucide-react";
 
 /**
  * ProductCard
- * Fully static catalogue card for Walkline category pages.
- * No links, no buttons, no click handlers — purely informational.
+ * Pure image-only static showcase card for Walkline category pages.
+ * No text, badges, links, or interactive controls — just the product image.
  */
 export function ProductCard({ product }) {
   if (!product) return null;
 
-  // Show up to 3 verified feature highlights from existing product data
-  const highlights = product.features?.slice(0, 3) ?? [];
-
   return (
     <article
-      className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 flex flex-col h-full"
-      aria-label={`${product.series} — ${product.category}`}
+      className="bg-[#FAFAFA] rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200"
+      aria-label={product.series || "Walkline Footwear"}
     >
-      {/* Product Image Stage */}
-      <div className="relative w-full bg-[#FAFAFA] overflow-hidden border-b border-neutral-100 aspect-square sm:aspect-[4/3]">
+      <div className="relative w-full aspect-square sm:aspect-[4/3] overflow-hidden">
         <Image
           src={product.image}
           alt={`${product.series} — ${product.category} — Walkline Footwear`}
           fill
-          className="object-contain p-2.5 sm:p-5 select-none"
+          className="object-contain p-3 sm:p-5 select-none"
           sizes="(max-width: 1024px) 50vw, 33vw"
           draggable={false}
         />
-
-        {/* Feature badge — top-left */}
-        {product.tag && (
-          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 pointer-events-none">
-            <span
-              className={`text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full ${
-                product.badgeColor || "bg-[#27409A] text-white"
-              }`}
-            >
-              {product.tag}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Card Body */}
-      <div className="p-3 sm:p-6 flex flex-col gap-1.5 sm:gap-3">
-
-        {/* Category label + size range */}
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#27409A] truncate">
-            {product.category}
-          </span>
-          {product.sizes && (
-            <span className="hidden sm:inline text-[10px] font-medium text-neutral-400 shrink-0 tabular-nums">
-              {product.sizes}
-            </span>
-          )}
-        </div>
-
-        {/* Series / product name — plain, non-interactive */}
-        <h2 className="text-sm sm:text-xl font-semibold uppercase tracking-tight text-[#0A0A0A] leading-tight sm:leading-none">
-          {product.series}
-        </h2>
-
-        {/* Tagline / short description */}
-        <p className="text-[11px] sm:text-[13px] text-neutral-500 leading-snug sm:leading-relaxed line-clamp-2">
-          {product.tagline || product.description}
-        </p>
-
-        {/* Feature highlights — verified data only (shown on tablet/desktop for clean 2-col mobile grid) */}
-        {highlights.length > 0 && (
-          <ul className="hidden sm:block space-y-1.5 mt-0.5">
-            {highlights.map((feat, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-2 text-[11px] text-neutral-600 leading-snug"
-              >
-                <Check
-                  className="w-3 h-3 text-[#27409A] shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </article>
   );
@@ -93,7 +31,7 @@ export function ProductCard({ product }) {
 
 /**
  * ProductGrid
- * Responsive showcase grid for category pages.
+ * Responsive image-only showcase grid for Men's and Women's category pages.
  */
 export default function ProductGrid({ products = [] }) {
   if (!products.length) return null;
